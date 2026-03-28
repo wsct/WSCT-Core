@@ -1,0 +1,19 @@
+<Solution>
+  <Project Path="WSCT Unit Tests/WSCT Unit Tests.csproj" />
+  <Project Path="WSCT.Core.ConsoleTests/WSCT.Core.ConsoleTests.csproj" />
+  <Project Path="WSCT.DocFx/WSCT.DocFx.csproj">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
+  <Project Path="WSCT.Helpers Unit Tests/WSCT.Helpers Unit Tests.csproj" />
+  <Project Path="WSCT.Helpers.GUI/WSCT.Helpers.GUI.csproj" />
+  <Project Path="WSCT.Helpers/WSCT.Helpers.csproj" />
+  <Project Path="WSCT.Wrapper.Desktop/WSCT.Wrapper.Desktop.csproj" />
+  <Project Path="WSCT.Wrapper.MacOSX/WSCT.Wrapper.MacOSX.csproj" />
+  <Project Path="WSCT.Wrapper.PCSCLite32/WSCT.Wrapper.PCSCLite32.csproj" />
+  <Project Path="WSCT.Wrapper.PCSCLite64/WSCT.Wrapper.PCSCLite64.csproj" />
+  <Project Path="WSCT.Wrapper.WinSCard/WSCT.Wrapper.WinSCard.csproj" />
+  <Project Path="WSCT/WSCT.csproj" />
+  <Properties Name="MonoDevelopProperties">
+    <Property Name="StartupItem" Value="WSCT.Core.ConsoleTests\WSCT.Core.ConsoleTests.csproj" />
+  </Properties>
+</Solution>

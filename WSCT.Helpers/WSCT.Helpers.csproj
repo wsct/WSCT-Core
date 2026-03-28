@@ -1,24 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;netstandard2.1;net6.0;net9.0</TargetFrameworks>
-    <Product>WSCT.Helpers</Product>
-    <Description>Generic helpers classes for WSCT</Description>
-    <Copyright>Copyright © ENSICAEN / GREYC 2006-2020</Copyright>
-    <Version>5.2.0</Version>
-    <Authors>Sylvain Vernois</Authors>
-    <Company>ENSICAEN</Company>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageProjectUrl>https://github.com/wsct/WSCT-Core</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/wsct/WSCT-Core</RepositoryUrl>
-    <PackageTags>wsct, helpers</PackageTags>
-    <PackageReleaseNotes></PackageReleaseNotes>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="System.Xml.XmlSerializer" Version="4.3.0" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-    <PackageReference Include="System.Memory" Version="4.6.3" />
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<Version>5.2.0</Version>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>WSCT.Helpers</PackageId>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<Description>Generic helpers classes for WSCT</Description>
+		<PackageTags>wsct, helpers</PackageTags>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="System.Xml.XmlSerializer" />
+	</ItemGroup>
 </Project>

@@ -1,14 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="docfx.console" Version="2.59.4">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
+	<Target Name="GenerateDocumentation" AfterTargets="Build" Condition="'$(Configuration)'=='Release'">
+		<Exec Command="docfx metadata docfx.json" />
+		<Exec Command="docfx build docfx.json" />
+	</Target>
 
 </Project>

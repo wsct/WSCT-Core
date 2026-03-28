@@ -1,31 +1,20 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFrameworks>net462;net6.0;net9.0</TargetFrameworks>
-    <Version>1.5.0</Version>
-    <Copyright>Copyright © ENSICAEN / GREYC 2014</Copyright>
-    <Product>WSCT</Product>
-    <Company>ENSICAEN</Company>
-    <Authors>Sylvain Vernois</Authors>
-    <PackageId>WSCT.Wrapper.Desktop</PackageId>
-    <RepositoryUrl>https://github.com/wsct/WSCT-Core</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/wsct/WSCT-Core</PackageProjectUrl>
-    <Description>WSCT Wrapper for Desktop (Windows, Linux, MacOS).</Description>
-    <ApplicationIcon />
-    <StartupObject />
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-	<PackageReleaseNotes>WSCT.Core updated</PackageReleaseNotes>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <LangVersion>Latest</LangVersion>
-    <PackageOutputPath>../nuget/$(Configuration)</PackageOutputPath>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\WSCT.Wrapper.MacOSX\WSCT.Wrapper.MacOSX.csproj" />
-    <ProjectReference Include="..\WSCT.Wrapper.PCSCLite32\WSCT.Wrapper.PCSCLite32.csproj" />
-    <ProjectReference Include="..\WSCT.Wrapper.PCSCLite64\WSCT.Wrapper.PCSCLite64.csproj" />
-    <ProjectReference Include="..\WSCT.Wrapper.WinSCard\WSCT.Wrapper.WinSCard.csproj" />
-    <ProjectReference Include="..\WSCT\WSCT.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Core\SCardControl\Events\" />
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<Version>1.6.0</Version>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>WSCT.Wrapper.Desktop</PackageId>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<Description>WSCT Wrapper for Desktop (Windows, Linux, MacOS).</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\WSCT.Wrapper.MacOSX\WSCT.Wrapper.MacOSX.csproj" />
+		<ProjectReference Include="..\WSCT.Wrapper.PCSCLite32\WSCT.Wrapper.PCSCLite32.csproj" />
+		<ProjectReference Include="..\WSCT.Wrapper.PCSCLite64\WSCT.Wrapper.PCSCLite64.csproj" />
+		<ProjectReference Include="..\WSCT.Wrapper.WinSCard\WSCT.Wrapper.WinSCard.csproj" />
+		<ProjectReference Include="..\WSCT\WSCT.csproj" />
+	</ItemGroup>
 </Project>

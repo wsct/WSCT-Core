@@ -1,27 +1,24 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="15.0">
-  <PropertyGroup>
-    <TargetFrameworks>net462;net9.0</TargetFrameworks>
-    <Version>1.1.0.0</Version>
-    <Copyright>Copyright © ENSICAEN / GREYC 2014</Copyright>
-    <Product>WSCT</Product>
-    <Company>ENSICAEN</Company>
-    <Authors>Sylvain Vernois</Authors>
-    <PackageId>WSCT.Helpers.UnitTests</PackageId>
-    <RepositoryUrl>https://github.com/wsct/WSCT-Core</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/wsct/WSCT-Core</PackageProjectUrl>
-    <Description>Unit tests for WSCT.Helpers library.</Description>
-    <ApplicationIcon />
-    <StartupObject />
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-    <PackageReference Include="NUnit" Version="4.3.2" />
-    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" />
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<Version>1.1.0.0</Version>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>WSCT.Helpers.UnitTests</PackageId>
+		<Description>Unit tests for WSCT.Helpers library.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="NUnit" />
+		<PackageReference Include="NUnit3TestAdapter" >
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" />
+	</ItemGroup>
 </Project>

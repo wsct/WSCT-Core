@@ -1,22 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFrameworks>net462;net6.0;net9.0</TargetFrameworks>
-    <Version>3.2.0</Version>
-    <Copyright>Copyright © Sylvain Vernois 2007</Copyright>
-    <Product>WSCT</Product>
-    <Company>ENSICAEN</Company>
-    <Authors>Sylvain Vernois</Authors>
-    <PackageId>WSCT.Core.ConsoleTests</PackageId>
-    <RepositoryUrl>https://github.com/wsct/WSCT-Core</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/wsct/WSCT-Core</PackageProjectUrl>
-    <Description>Simple WSCT API tests.</Description>
-    <ApplicationIcon>chip2.ico</ApplicationIcon>
-    <StartupObject />
-    <OutputType>Exe</OutputType>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" />
-    <ProjectReference Include="..\WSCT.Wrapper.Desktop\WSCT.Wrapper.Desktop.csproj" />
-    <ProjectReference Include="..\WSCT\WSCT.csproj" />
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<Version>3.3.0</Version>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>WSCT.Core.ConsoleTests</PackageId>
+		<Description>Simple WSCT API tests.</Description>
+		<ApplicationIcon>chip2.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" />
+		<ProjectReference Include="..\WSCT.Wrapper.Desktop\WSCT.Wrapper.Desktop.csproj" />
+		<ProjectReference Include="..\WSCT\WSCT.csproj" />
+	</ItemGroup>
 </Project>

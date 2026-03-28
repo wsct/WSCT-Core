@@ -1,26 +1,22 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop" ToolsVersion="15.0">
-  <PropertyGroup>
-    <TargetFrameworks>net462;net6.0-windows;net9.0-windows</TargetFrameworks>
-    <Version>3.1.0.0</Version>
-    <Copyright>Copyright © Sylvain Vernois 2010</Copyright>
-    <Product>WSCT</Product>
-    <Company>ENSICAEN</Company>
-    <Authors>Sylvain Vernois</Authors>
-    <PackageId>WSCT.Helpers.GUI</PackageId>
-    <RepositoryUrl>https://github.com/wsct/WSCT-Core</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/wsct/WSCT-Core</PackageProjectUrl>
-    <Description>Simple Helper Tools for WSCT.</Description>
-    <ApplicationIcon />
-    <StartupObject />
-    <OutputType>WinExe</OutputType>
-    <UseWindowsForms>true</UseWindowsForms>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Update="Dictionary.HelpersTags.xml">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<Version>3.2.0</Version>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>WSCT.Helpers.GUI</PackageId>
+		<Description>Simple Helper Tools for WSCT.</Description>
+		<UseWindowsForms>true</UseWindowsForms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Dictionary.HelpersTags.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 </Project>

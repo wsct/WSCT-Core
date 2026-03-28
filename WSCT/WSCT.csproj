@@ -1,27 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net6.0;net9.0</TargetFrameworks>
-	<LangVersion>latest</LangVersion>
-	<PackageId>WSCT.Core</PackageId>
+    <OutputType>Library</OutputType>
+    <Version>6.8.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>WSCT.Core</PackageId>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Description>Main API for WSCT (WinSCard Tools).
 Warning: this package alone does not allow to connect to a smartcard reader: use WSCT.Wrapper.Desktop for that.</Description>
-    <Company>ENSICAEN</Company>
-    <Copyright>Copyright © ENSICAEN 2006-2025</Copyright>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>6.7.1</Version>
-    <Authors>Sylvain Vernois</Authors>
-    <PackageProjectUrl>https://github.com/wsct/WSCT-Core</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/wsct/WSCT-Core</RepositoryUrl>
     <PackageTags>smartcard, pc/sc, winscard, wsct</PackageTags>
     <PackageReleaseNotes>- fix: Some enum values in WSCT.Wrapper [thanks knbedgm]</PackageReleaseNotes>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <Title>WSCT Core API</Title>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageOutputPath>../nuget/$(Configuration)</PackageOutputPath>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DefineConstants>TRACE;DEBUG</DefineConstants>
-  </PropertyGroup>
+
   <ItemGroup>
     <Content Include="ISO7816\Dictionary.StatusWord.xml">
       <Visible>False</Visible>
@@ -30,9 +26,11 @@ Warning: this package alone does not allow to connect to a smartcard reader: use
       <PackageCopyToOutput>True</PackageCopyToOutput>
     </Content>
   </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" />
   </ItemGroup>
+
   <ItemGroup>
     <None Include="README.md">
       <Pack>True</Pack>
