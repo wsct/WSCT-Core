@@ -45,7 +45,7 @@ namespace WSCT.Stack
         }
 
         /// <inheritdoc />
-        public ICardContextLayer RequestLayer(ICardContextLayer layer, SearchMode mode)
+        public ICardContextLayer RequestLayer(ICardContextLayer? layer, SearchMode mode)
         {
             var stack = (ICardContextStack)context;
             return stack.RequestLayer(layer, mode);

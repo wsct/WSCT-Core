@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Diagnostics.CodeAnalysis;
 using System.Xml.Serialization;
 
 namespace WSCT.Helpers
@@ -16,16 +17,17 @@ namespace WSCT.Helpers
         /// </summary>
         /// <param name="xmlFileName">Name of the XML file.</param>
         /// <returns>The deserialized object.</returns>
+        [return: MaybeNull]
         public static T LoadFromXml(string xmlFileName)
         {
             var serializer = new XmlSerializer(typeof(T));
-            T t;
+            T? t;
 
             using (TextReader textReader = new StreamReader(File.Open(xmlFileName, FileMode.Open)))
             {
-                t = (T)serializer.Deserialize(textReader);
+                t = (T?)serializer.Deserialize(textReader);
             }
-            return t;
+            return t!;
         }
 
         /// <summary>

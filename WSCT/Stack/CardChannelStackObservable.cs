@@ -45,7 +45,7 @@ namespace WSCT.Stack
         }
 
         /// <inheritdoc />
-        public ICardChannelLayer RequestLayer(ICardChannelLayer layer, SearchMode mode)
+        public ICardChannelLayer RequestLayer(ICardChannelLayer? layer, SearchMode mode)
         {
             var stack = (ICardChannelStack)channel;
             return stack.RequestLayer(layer, mode);

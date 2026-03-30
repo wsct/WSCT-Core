@@ -6,5 +6,5 @@ public class BeforeControlEventArgs : EventArgs
 {
     public uint ControlCode;
 
-    public byte[] Command;
+    public byte[] Command = null!;
 }

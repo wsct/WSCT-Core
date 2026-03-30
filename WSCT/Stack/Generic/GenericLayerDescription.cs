@@ -10,10 +10,10 @@ namespace WSCT.Stack.Generic
     {
         #region >> Fields
 
-        private string _className;
-        private string _dllName;
-        private string _name;
-        private string _pathToDll;
+        private string _className = string.Empty;
+        private string? _dllName;
+        private string? _name;
+        private string _pathToDll = string.Empty;
 
         #endregion
 
@@ -23,7 +23,7 @@ namespace WSCT.Stack.Generic
         /// Name of the layer.
         /// </summary>
         [XmlAttribute("name")]
-        public string Name
+        public string? Name
         {
             get { return _name; }
             set { _name = (value == "" ? null : value); }
@@ -33,7 +33,7 @@ namespace WSCT.Stack.Generic
         /// Name of the assembly (without path).
         /// </summary>
         [XmlElement("dll")]
-        public string DllName
+        public string? DllName
         {
             get { return _dllName; }
             set { _dllName = (value == "" ? null : value); }
@@ -77,7 +77,6 @@ namespace WSCT.Stack.Generic
         /// </summary>
         protected GenericLayerDescription()
         {
-            _pathToDll = "";
         }
 
         #endregion

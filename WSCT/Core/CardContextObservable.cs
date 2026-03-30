@@ -153,46 +153,46 @@ namespace WSCT.Core
         #region >> ICardContextObservable Membres
 
         /// <inheritdoc />
-        public event EventHandler<BeforeCancelEventArgs> BeforeCancelEvent;
+        public event EventHandler<BeforeCancelEventArgs> BeforeCancelEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterCancelEventArgs> AfterCancelEvent;
+        public event EventHandler<AfterCancelEventArgs> AfterCancelEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeEstablishEventArgs> BeforeEstablishEvent;
+        public event EventHandler<BeforeEstablishEventArgs> BeforeEstablishEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterEstablishEventArgs> AfterEstablishEvent;
+        public event EventHandler<AfterEstablishEventArgs> AfterEstablishEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeGetStatusChangeEventArgs> BeforeGetStatusChangeEvent;
+        public event EventHandler<BeforeGetStatusChangeEventArgs> BeforeGetStatusChangeEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterGetStatusChangeEventArgs> AfterGetStatusChangeEvent;
+        public event EventHandler<AfterGetStatusChangeEventArgs> AfterGetStatusChangeEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeIsValidEventArgs> BeforeIsValidEvent;
+        public event EventHandler<BeforeIsValidEventArgs> BeforeIsValidEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterIsValidEventArgs> AfterIsValidEvent;
+        public event EventHandler<AfterIsValidEventArgs> AfterIsValidEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeListReaderGroupsEventArgs> BeforeListReaderGroupsEvent;
+        public event EventHandler<BeforeListReaderGroupsEventArgs> BeforeListReaderGroupsEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterListReaderGroupsEventArgs> AfterListReaderGroupsEvent;
+        public event EventHandler<AfterListReaderGroupsEventArgs> AfterListReaderGroupsEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeListReadersEventArgs> BeforeListReadersEvent;
+        public event EventHandler<BeforeListReadersEventArgs> BeforeListReadersEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterListReadersEventArgs> AfterListReadersEvent;
+        public event EventHandler<AfterListReadersEventArgs> AfterListReadersEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeReleaseEventArgs> BeforeReleaseEvent;
+        public event EventHandler<BeforeReleaseEventArgs> BeforeReleaseEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterReleaseEventArgs> AfterReleaseEvent;
+        public event EventHandler<AfterReleaseEventArgs> AfterReleaseEvent = null!;
 
         #endregion
     }

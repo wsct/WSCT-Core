@@ -15,8 +15,6 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// </summary>
         protected AbstractTlvObject()
         {
-            Tlv = null;
-            TlvDescription = null;
         }
 
         #endregion
@@ -26,12 +24,12 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <summary>
         /// <see cref="BasicEncodingRules.TlvDescription"/> used with this object.
         /// </summary>
-        public TlvDescription TlvDescription { get; set; }
+        public TlvDescription TlvDescription { get; set; } = null!;
 
         /// <summary>
         /// <c>TLVData</c> associated with the object.
         /// </summary>
-        public TlvData Tlv { get; set; }
+        public TlvData Tlv { get; set; } = null!;
 
         #endregion
 
@@ -39,7 +37,7 @@ namespace WSCT.Helpers.BasicEncodingRules
 
         /// <inheritdoc cref="ToString()" />
         /// <inheritdoc select="param|returns" />
-        public string ToString(string format, IFormatProvider formatProvider)
+        public string ToString(string? format, IFormatProvider? formatProvider)
         {
             if (String.IsNullOrEmpty(format))
             {
@@ -49,9 +47,9 @@ namespace WSCT.Helpers.BasicEncodingRules
             switch (format)
             {
                 case "N":
-                    return TlvDescription.LongName;
+                    return TlvDescription.LongName ?? string.Empty;
                 case "n":
-                    return TlvDescription.Name;
+                    return TlvDescription.Name ?? string.Empty;
                 case "H":
                     return Tlv.Value.ToHexa();
                 case "s":
@@ -76,7 +74,7 @@ namespace WSCT.Helpers.BasicEncodingRules
                 case "ans":
                     return Tlv.Value.ToAsciiString();
                 default:
-                    return base.ToString();
+                    return base.ToString() ?? string.Empty;
             }
         }
 

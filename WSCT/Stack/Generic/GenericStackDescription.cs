@@ -53,11 +53,12 @@ namespace WSCT.Stack.Generic
         /// </summary>
         /// <param name="layerDesc"></param>
         /// <returns>A new instance of <typeparam name="TILayer"/>.</returns>
-        public static TILayer CreateInstance(TLayerDescription layerDesc)
+        public static TILayer? CreateInstance(TLayerDescription layerDesc)
         {
-            var assembly = Assembly.LoadFrom(layerDesc.DllName);
+            var assembly = Assembly.LoadFrom(layerDesc.DllName ?? string.Empty);
             var type = assembly.GetType(layerDesc.ClassName);
-            return (TILayer)Activator.CreateInstance(type);
+            if (type == null) return default;
+            return (TILayer?)Activator.CreateInstance(type);
         }
 
         #endregion
@@ -78,9 +79,10 @@ namespace WSCT.Stack.Generic
         /// </summary>
         /// <param name="layerName"></param>
         /// <returns></returns>
-        public TILayer CreateInstance(string layerName)
+        public TILayer? CreateInstance(string layerName)
         {
-            return CreateInstance(Get(layerName));
+            var desc = Get(layerName);
+            return desc == null ? default : CreateInstance(desc);
         }
 
         /// <summary>
@@ -98,7 +100,7 @@ namespace WSCT.Stack.Generic
         /// </summary>
         /// <param name="layerName"></param>
         /// <returns>The CardStackDescriptor instance or null if not find.</returns>
-        private TLayerDescription Get(string layerName)
+        private TLayerDescription? Get(string layerName)
         {
             return _layerDescriptions.FirstOrDefault(layerDesc => layerDesc.Name == layerName && layerDesc.IsValid);
         }

@@ -12,10 +12,10 @@ namespace WSCT.ISO7816
     {
         #region >> Fields
 
-        private CommandAPDU _cAPDU;
+        private CommandAPDU? _cAPDU;
 
         private ErrorCode _errorCode;
-        private ResponseAPDU _rAPDU;
+        private ResponseAPDU? _rAPDU;
 
         #endregion
 

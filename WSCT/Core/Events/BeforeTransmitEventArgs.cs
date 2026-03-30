@@ -5,8 +5,8 @@ namespace WSCT.Core.Events
 {
     public class BeforeTransmitEventArgs : EventArgs
     {
-        public ICardCommand Command;
+        public ICardCommand Command = null!;
 
-        public ICardResponse Response;
+        public ICardResponse Response = null!;
     }
 }

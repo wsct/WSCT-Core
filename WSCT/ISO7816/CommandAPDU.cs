@@ -27,7 +27,7 @@ namespace WSCT.ISO7816
         private UInt32 _lc;
         private UInt32 _le;
 
-        private byte[] _udc;
+        private byte[]? _udc;
 
         #endregion
 
@@ -749,7 +749,7 @@ namespace WSCT.ISO7816
         #region >> IXmlSerializable Members
 
         /// <inheritdoc />
-        public XmlSchema GetSchema()
+        public XmlSchema? GetSchema()
         {
             return null;
         }
@@ -760,10 +760,10 @@ namespace WSCT.ISO7816
             // Check if this is an extended APDU
             var isExtended = (null != reader.GetAttribute("extended"));
 
-            Cla = reader.GetAttribute("cla").FromHexa()[0];
-            Ins = reader.GetAttribute("ins").FromHexa()[0];
-            P1 = reader.GetAttribute("p1").FromHexa()[0];
-            P2 = reader.GetAttribute("p2").FromHexa()[0];
+            Cla = reader.GetAttribute("cla")!.FromHexa()[0];
+            Ins = reader.GetAttribute("ins")!.FromHexa()[0];
+            P1 = reader.GetAttribute("p1")!.FromHexa()[0];
+            P2 = reader.GetAttribute("p2")!.FromHexa()[0];
             if (reader.MoveToAttribute("le"))
             {
                 // Convert Le from hexadecimal
@@ -836,7 +836,7 @@ namespace WSCT.ISO7816
         #region >> IEquatable<T> Members
 
         /// <inheritdoc />
-        public bool Equals(CommandAPDU other)
+        public bool Equals(CommandAPDU? other)
         {
             if (ReferenceEquals(null, other))
             {
@@ -865,7 +865,7 @@ namespace WSCT.ISO7816
             {
                 return other._udc == null;
             }
-            return _udc.SequenceEqual(other._udc);
+            return other._udc != null && _udc.SequenceEqual(other._udc);
         }
 
         /// <inheritdoc />

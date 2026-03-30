@@ -4,6 +4,6 @@ namespace WSCT.Core.Events
 {
     public class BeforeListReadersEventArgs : EventArgs
     {
-        public string Group;
+        public string Group = null!;
     }
 }

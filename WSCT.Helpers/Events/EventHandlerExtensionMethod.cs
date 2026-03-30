@@ -15,7 +15,7 @@ namespace WSCT.Helpers.Events
         {
             if (handler != null)
             {
-                handler(sender, null);
+                handler(sender, EventArgs.Empty);
             }
         }
 

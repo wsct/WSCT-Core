@@ -59,7 +59,7 @@ namespace WSCT.Stack
         }
 
         /// <inheritdoc />
-        public ICardContextLayer RequestLayer(ICardContextLayer layer, SearchMode mode)
+        public ICardContextLayer RequestLayer(ICardContextLayer? layer, SearchMode mode)
         {
             if (layers.Count == 0)
             {
@@ -70,9 +70,9 @@ namespace WSCT.Stack
                 case SearchMode.Bottom:
                     return layers[layers.Count - 1];
                 case SearchMode.Next:
-                    return layers.Following(l => l.LayerId == layer.LayerId);
+                    return layers.Following(l => l.LayerId == layer!.LayerId)!;
                 case SearchMode.Previous:
-                    return layers.Preceding(l => l.LayerId == layer.LayerId);
+                    return layers.Preceding(l => l.LayerId == layer!.LayerId)!;
                 case SearchMode.Top:
                     return layers[0];
                 default:

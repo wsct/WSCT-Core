@@ -6,6 +6,6 @@ namespace WSCT.Core.Events
     {
         public Attrib Attrib;
 
-        public byte[] Buffer;
+        public byte[] Buffer = null!;
     }
 }

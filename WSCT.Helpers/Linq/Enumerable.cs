@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace WSCT.Helpers.Linq
 {
@@ -80,6 +81,7 @@ namespace WSCT.Helpers.Linq
         /// <returns>
         /// The element in the sequence preceding the first element that passes the test in the specified predicate function.
         /// </returns>
+        [return: MaybeNull]
         public static TSource Preceding<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)
         {
             if (source == null)

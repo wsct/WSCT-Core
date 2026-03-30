@@ -7,6 +7,6 @@ namespace WSCT.Core.Events
     {
         public uint TimeOut;
 
-        public AbstractReaderState[] ReaderStates;
+        public AbstractReaderState[] ReaderStates = null!;
     }
 }

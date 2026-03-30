@@ -148,7 +148,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <returns>The <c>string</c> representation</returns>
         public static string ToXmlString(this TlvData tlv, TlvDictionary dictionary)
         {
-            return tlv.ToXmlNode(new XDocument(), dictionary).Value;
+            return tlv.ToXmlNode(new XDocument(), dictionary)?.Value ?? string.Empty;
         }
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <param name="tlv">Source data to convert</param>
         /// <param name="xmlDoc">XML document used to create elements</param>
         /// <returns>A new XmlNode</returns>
-        public static XElement ToXmlNode(this TlvData tlv, XDocument xmlDoc)
+        public static XElement? ToXmlNode(this TlvData tlv, XDocument xmlDoc)
         {
             xmlDoc = XDocument.Parse(tlv.ToXmlString());
             return xmlDoc.Element("tlvData");
@@ -171,9 +171,13 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <param name="xmlDoc">XML document used to create elements</param>
         /// <param name="dictionary">TLV Dictionary to use to find the long name</param>
         /// <returns>A new XmlNode</returns>
-        public static XElement ToXmlNode(this TlvData tlv, XDocument xmlDoc, TlvDictionary dictionary)
+        public static XElement? ToXmlNode(this TlvData tlv, XDocument xmlDoc, TlvDictionary dictionary)
         {
             var xmlNode = tlv.ToXmlNode(xmlDoc);
+            if (xmlNode == null)
+            {
+                return null;
+            }
 
             InsertDictionaryInformation(xmlNode, dictionary);
             InsertDictionaryInformation(xmlNode.Descendants("tlvData"), dictionary);
@@ -191,15 +195,15 @@ namespace WSCT.Helpers.BasicEncodingRules
         {
             if (isLengthUndefined)
             {
-                return new byte[] { 0x80 };
+                return [0x80];
             }
             if (length < 0x80)
             {
-                return new[] { (byte)length };
+                return [(byte)length];
             }
             if (length <= 0xFF)
             {
-                return new byte[] { 0x81, (byte)length };
+                return [0x81, (byte)length];
             }
             if (length <= 0xFFFF)
             {
@@ -247,7 +251,7 @@ namespace WSCT.Helpers.BasicEncodingRules
 
         private static void InsertDictionaryInformation(XElement xmlNode, TlvDictionary dictionary)
         {
-            var description = dictionary.Get(xmlNode.Attribute("tag").Value);
+            var description = dictionary.Get(xmlNode.Attribute("tag")?.Value ?? string.Empty);
             if (description != null)
             {
                 xmlNode.Ancestors().Last().SetAttributeValue("longName", description.LongName);

@@ -20,7 +20,7 @@ namespace WSCT.Helpers.BasicEncodingRules
 
         private List<TlvData> innerTlvs;
         private UInt32 tag;
-        private byte[] value;
+        private byte[]? value; // null signals "needs recompute" from innerTlvs
 
         #endregion
 
@@ -200,7 +200,7 @@ namespace WSCT.Helpers.BasicEncodingRules
                 {
                     if (IsConstructed() && (innerTlvs != null))
                     {
-                        value = new byte[0];
+                        value = [];
                         foreach (var tlv in innerTlvs)
                         {
                             var tlvBytes = tlv.ToByteArray();
@@ -330,7 +330,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// </summary>
         /// <param name="tagSearched">Number of the tag to search</param>
         /// <returns>TLVData object having tag <c>tagSearched</c></returns>
-        public TlvData GetTag(UInt32 tagSearched)
+        public TlvData? GetTag(UInt32 tagSearched)
         {
             return GetTag(tagSearched, true);
         }
@@ -342,13 +342,13 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <param name="tagSearched">Number of the tag to search</param>
         /// <param name="recursive">True to search recursively in subfields, or false</param>
         /// <returns>TLVData object having tag <c>tagSearched</c></returns>
-        public TlvData GetTag(UInt32 tagSearched, Boolean recursive)
+        public TlvData? GetTag(UInt32 tagSearched, Boolean recursive)
         {
             if (Tag == tagSearched)
             {
                 return this;
             }
-            TlvData found = null;
+            TlvData? found = null;
             foreach (var subField in innerTlvs)
             {
                 if ((subField.Tag == tagSearched))
@@ -634,7 +634,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// output: <c>84 0E 31 50 41 59 2E 53 59 53 2E 44 44 46 30 31 A5 08 88 01 02 5F 2D 02 66 72</c>
         /// </para>
         /// </example>
-        public string ToString(string format, IFormatProvider formatProvider)
+        public string ToString(string? format, IFormatProvider? formatProvider)
         {
             switch (format)
             {
@@ -648,7 +648,7 @@ namespace WSCT.Helpers.BasicEncodingRules
                     {
                         return innerTlvs.Aggregate(String.Empty, (current, subField) => current + String.Format("( {0} )", subField));
                     }
-                    return value.ToHexa();
+                    return Value.ToHexa();
                 case "Vh":
                     return Value.ToHexa();
                 default:
@@ -671,7 +671,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         #region >> IXmlSerializable
 
         /// <inheritdoc />
-        public XmlSchema GetSchema()
+        public XmlSchema? GetSchema()
         {
             return null;
         }
@@ -679,13 +679,13 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <inheritdoc />
         public void ReadXml(XmlReader reader)
         {
-            ParseT(reader.GetAttribute("tag").FromHexa(), 0);
+            ParseT(reader.GetAttribute("tag")!.FromHexa(), 0);
 
             reader.MoveToElement();
             if (reader.IsEmptyElement)
             {
                 // <tlvData tag=... (length=...) value=... />
-                var valueAttribute = reader.GetAttribute("value").FromHexa();
+                var valueAttribute = reader.GetAttribute("value")!.FromHexa();
                 if (reader.MoveToAttribute("length"))
                 {
                     ParseL(reader.ReadContentAsString().FromHexa(), 0);
@@ -710,7 +710,7 @@ namespace WSCT.Helpers.BasicEncodingRules
                     switch (reader.NodeType)
                     {
                         case XmlNodeType.Element:
-                            var tlv = (TlvData)serializer.Deserialize(reader);
+                            var tlv = (TlvData)serializer.Deserialize(reader)!;
                             InnerTlvs.Add(tlv);
                             break;
                         case XmlNodeType.Comment:

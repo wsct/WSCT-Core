@@ -31,6 +31,6 @@ namespace WSCT.Stack
         /// <param name="layer">Layer instance used for <see cref="SearchMode.Previous"/> / <see cref="SearchMode.Next"/> mode.</param>
         /// <param name="mode">Seek mode.</param>
         /// <returns>The requested layer.</returns>
-        ICardContextLayer RequestLayer(ICardContextLayer layer, SearchMode mode);
+        ICardContextLayer RequestLayer(ICardContextLayer? layer, SearchMode mode);
     }
 }

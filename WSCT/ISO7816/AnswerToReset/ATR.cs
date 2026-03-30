@@ -15,12 +15,12 @@ namespace WSCT.ISO7816.AnswerToReset
         /// <summary>
         /// TS character.
         /// </summary>
-        public TsCharacter Ts { get; set; }
+        public TsCharacter Ts { get; set; } = null!;
 
         /// <summary>
         /// Raw ATR.
         /// </summary>
-        public byte[] AtrBytes { get; set; }
+        public byte[] AtrBytes { get; set; } = null!;
 
         /// <summary>
         /// Raw interface bytes of ATR.
@@ -113,7 +113,7 @@ namespace WSCT.ISO7816.AnswerToReset
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public InterfaceByte GetInterfaceByte(InterfaceId id)
+        public InterfaceByte? GetInterfaceByte(InterfaceId id)
         {
             return InterfaceBytes.FirstOrDefault(tx => tx.Id == id);
         }

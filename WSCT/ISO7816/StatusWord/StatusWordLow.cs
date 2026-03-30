@@ -61,7 +61,7 @@ namespace WSCT.ISO7816.StatusWord
         #region >> IXmlSerializable Members
 
         /// <inheritdoc />
-        public XmlSchema GetSchema()
+        public XmlSchema? GetSchema()
         {
             return null;
         }

@@ -20,7 +20,7 @@ namespace WSCT.Helpers.BasicEncodingRules
     {
         #region >> Fields
 
-        private Dictionary<string, TlvDescription> _descByHexa;
+        private Dictionary<string, TlvDescription>? _descByHexa; // lazily initialized from TlvDescriptionList
 
         #endregion
 
@@ -33,9 +33,9 @@ namespace WSCT.Helpers.BasicEncodingRules
                 if (_descByHexa == null)
                 {
                     _descByHexa = new Dictionary<string, TlvDescription>();
-                    foreach (var tlvd in TlvDescriptionList)
+                    foreach (var tlvd in TlvDescriptionList ?? [])
                     {
-                        _descByHexa.Add(tlvd.HexaValue, tlvd);
+                        _descByHexa.Add(tlvd.HexaValue!, tlvd);
                     }
                 }
                 return _descByHexa;
@@ -46,7 +46,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// List of <see cref="TlvDescription"/> objects known by the dictionary
         /// </summary>
         [XmlElement("tlvDesc")]
-        public List<TlvDescription> TlvDescriptionList { get; set; }
+        public List<TlvDescription>? TlvDescriptionList { get; set; }
 
         #endregion
 
@@ -58,7 +58,8 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <param name="tlvDesc">TLV description for the tlvDesc to add</param>
         public void Add(TlvDescription tlvDesc)
         {
-            _descByHexa.Add(tlvDesc.HexaValue, tlvDesc);
+            _descByHexa ??= new Dictionary<string, TlvDescription>();
+            _descByHexa.Add(tlvDesc.HexaValue!, tlvDesc);
         }
 
         /// <summary>
@@ -66,7 +67,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// </summary>
         /// <param name="tlv">Reference <c>TLVData</c></param>
         /// <returns>A newly instance of the description class for the tlv</returns>
-        public AbstractTlvObject CreateInstance(TlvData tlv)
+        public AbstractTlvObject? CreateInstance(TlvData tlv)
         {
             if (tlv == null)
             {
@@ -80,6 +81,10 @@ namespace WSCT.Helpers.BasicEncodingRules
             }
 
             var tag = CreateInstance(desc);
+            if (tag == null)
+            {
+                return null;
+            }
             tag.Tlv = tlv;
             tag.TlvDescription = desc;
             return tag;
@@ -90,14 +95,14 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// </summary>
         /// <param name="tlvDesc">Description of the tag</param>
         /// <returns>A new instance of the TLV object</returns>
-        public static AbstractTlvObject CreateInstance(TlvDescription tlvDesc)
+        public static AbstractTlvObject? CreateInstance(TlvDescription tlvDesc)
         {
             var dll = "";
             if (tlvDesc.DllName != null)
             {
                 dll = (tlvDesc.PathToDll ?? String.Empty) + tlvDesc.DllName;
             }
-            return AssemblyLoader.CreateInstance<AbstractTlvObject>(dll, tlvDesc.ClassName);
+            return AssemblyLoader.CreateInstance<AbstractTlvObject>(dll, tlvDesc.ClassName ?? String.Empty);
         }
 
         /// <summary>
@@ -105,9 +110,10 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// </summary>
         /// <param name="tagName">Hexa string representation of the tag value</param>
         /// <returns>A new instance of the TLV object</returns>
-        public AbstractTlvObject CreateInstance(string tagName)
+        public AbstractTlvObject? CreateInstance(string tagName)
         {
-            return CreateInstance(Get(tagName));
+            var desc = Get(tagName);
+            return desc == null ? null : CreateInstance(desc);
         }
 
         /// <summary>
@@ -115,9 +121,9 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// </summary>
         /// <param name="tagHexaValue">Hexa string value of the tag</param>
         /// <returns>The TagDescription instance or null if not find</returns>
-        public TlvDescription Get(string tagHexaValue)
+        public TlvDescription? Get(string tagHexaValue)
         {
-            TlvDescription tagFound;
+            TlvDescription? tagFound;
             DescByHexa.TryGetValue(tagHexaValue, out tagFound);
             return tagFound;
         }
@@ -132,7 +138,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// <returns>The enumerator</returns>
         public IEnumerator GetEnumerator()
         {
-            return _descByHexa.Values.GetEnumerator();
+            return (_descByHexa ?? []).Values.GetEnumerator();
         }
 
         #endregion

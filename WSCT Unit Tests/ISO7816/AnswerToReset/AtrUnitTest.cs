@@ -51,21 +51,21 @@ namespace WSCT.ISO7816.AnswerToReset
         public void AtrNoT0()
         {
             var exception = Assert.Throws<MalformedAtrException>(() => new Atr("3F"));
-            Assert.That(exception.ByteId, Is.EqualTo(InterfaceId.T0));
+            Assert.That(exception?.ByteId, Is.EqualTo(InterfaceId.T0));
         }
 
         [Test]
         public void AtrWrongInterfaceBytes()
         {
             var exception = Assert.Throws<MalformedAtrException>(() => new Atr("3F F5 80 00 01"));
-            Assert.That(exception.ByteId, Is.EqualTo(InterfaceId.Td1));
+            Assert.That(exception?.ByteId, Is.EqualTo(InterfaceId.Td1));
         }
 
         [Test]
         public void AtrMissingHistoricBytes()
         {
             var exception = Assert.Throws<MalformedAtrException>(() => new Atr("3F 65 00 00 01 02 03"));
-            Assert.That(exception.ByteId, Is.Null);
+            Assert.That(exception?.ByteId, Is.Null);
         }
     }
 }

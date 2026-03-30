@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Newtonsoft.Json;
 
@@ -14,17 +15,18 @@ namespace WSCT.Helpers.Json
         /// <typeparam name="T">Target instance type.</typeparam>
         /// <param name="stream">JSON source stream.</param>
         /// <returns>A new instance of <typeparamref Name="T"/> read from <paramref Name="stream"/>.</returns>
+        [return: MaybeNull]
         public static T CreateFromJsonStream<T>(this Stream stream)
         {
             var serializer = new JsonSerializer { TypeNameHandling = TypeNameHandling.Auto };
-            T data;
+            T? data;
 
             using (var streamReader = new StreamReader(stream))
             {
-                data = (T)serializer.Deserialize(streamReader, typeof(T));
+                data = (T?)serializer.Deserialize(streamReader, typeof(T));
             }
 
-            return data;
+            return data!;
         }
 
         /// <summary>
@@ -34,14 +36,15 @@ namespace WSCT.Helpers.Json
         /// <typeparam name="T">Target instance type.</typeparam>
         /// <param name="stream">JSON source stream.</param>
         /// <returns>A new instance of <typeparamref Name="T"/> read from <paramref Name="stream"/>.</returns>
+        [return: MaybeNull]
         public static T CreateFromJsonPersistentStream<T>(this Stream stream)
         {
             var serializer = new JsonSerializer { TypeNameHandling = TypeNameHandling.Auto };
 
             var streamReader = new StreamReader(stream);
-            var data = (T)serializer.Deserialize(streamReader, typeof(T));
+            var data = (T?)serializer.Deserialize(streamReader, typeof(T));
 
-            return data;
+            return data!;
         }
 
         /// <summary>
@@ -50,16 +53,17 @@ namespace WSCT.Helpers.Json
         /// <typeparam name="T">Target instance type.</typeparam>
         /// <param name="json">JSON source string.</param>
         /// <returns>A new instance of <typeparamref Name="T"/> read from <paramref Name="json"/>.</returns>
+        [return: MaybeNull]
         public static T CreateFromJsonString<T>(this string json)
         {
-            T data;
+            T? data;
 
             using (var stream = new MemoryStream(Encoding.Default.GetBytes(json)))
             {
                 data = CreateFromJsonStream<T>(stream);
             }
 
-            return data;
+            return data!;
         }
 
         /// <summary>
@@ -68,15 +72,16 @@ namespace WSCT.Helpers.Json
         /// <typeparam name="T">Target instance type.</typeparam>
         /// <param name="fileName">JSON source path and filename.</param>
         /// <returns>A new instance of <typeparamref Name="T"/> read from <paramref Name="fileName"/>.</returns>
+        [return: MaybeNull]
         public static T CreateFromJsonFile<T>(this string fileName)
         {
-            T data;
+            T? data;
             using (var fileStream = File.Open(fileName, FileMode.Open))
             {
                 data = CreateFromJsonStream<T>(fileStream);
             }
 
-            return data;
+            return data!;
         }
 
         /// <summary>

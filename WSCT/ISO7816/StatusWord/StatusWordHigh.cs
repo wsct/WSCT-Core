@@ -56,7 +56,7 @@ namespace WSCT.ISO7816.StatusWord
         #region >> IXmlSerializable Members
 
         /// <inheritdoc />
-        public XmlSchema GetSchema()
+        public XmlSchema? GetSchema()
         {
             return null;
         }
@@ -64,7 +64,7 @@ namespace WSCT.ISO7816.StatusWord
         /// <inheritdoc />
         public void ReadXml(XmlReader reader)
         {
-            Sw1 = reader.GetAttribute("value").FromHexa()[0];
+            Sw1 = reader.GetAttribute("value")!.FromHexa()[0];
             reader.ReadStartElement();
             var serializer = new XmlSerializer(typeof(StatusWordLow));
             while (reader.NodeType != XmlNodeType.EndElement)
@@ -72,8 +72,8 @@ namespace WSCT.ISO7816.StatusWord
                 switch (reader.NodeType)
                 {
                     case XmlNodeType.Element:
-                        var sw2 = (StatusWordLow)serializer.Deserialize(reader);
-                        Sw2List.Add(sw2);
+                        var sw2 = serializer.Deserialize(reader) as StatusWordLow;
+                        if (sw2 != null) Sw2List.Add(sw2);
                         break;
                     case XmlNodeType.Comment:
                         reader.Read();

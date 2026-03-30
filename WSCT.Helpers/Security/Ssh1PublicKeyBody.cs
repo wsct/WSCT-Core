@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace WSCT.Helpers.Security
 {
@@ -22,17 +23,17 @@ namespace WSCT.Helpers.Security
     {
         #region >> Properties
 
-        public string Type { get; set; }
+        public string Type { get; set; } = null!;
 
         /// <summary>
         /// Public exponent <c>e</c>.
         /// </summary>
-        public byte[] E { get; set; }
+        public byte[] E { get; set; } = null!;
 
         /// <summary>
         /// Public modulus <c>n</c>.
         /// </summary>
-        public byte[] N { get; set; }
+        public byte[] N { get; set; } = null!;
 
         #endregion
 
@@ -78,6 +79,7 @@ namespace WSCT.Helpers.Security
             return new Ssh1PublicKeyBody(bodyKey);
         }
 
+        [MemberNotNull(nameof(Type), nameof(E), nameof(N))]
         private void ParseBytes(byte[] bytes)
         {
             var offset = 0;

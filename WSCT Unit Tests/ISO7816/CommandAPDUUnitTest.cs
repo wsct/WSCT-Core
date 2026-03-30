@@ -86,7 +86,7 @@ namespace WSCT.ISO7816
             // Test XML deserialization
             using (TextReader textReader = new StringReader(outputXml))
             {
-                var unserializedApdu = (CommandAPDU)XmlSerializer.Deserialize(textReader);
+                var unserializedApdu = XmlSerializer.Deserialize(textReader) as CommandAPDU;
                 Assert.That(unserializedApdu, Is.EqualTo(commandApdu));
             }
         }
@@ -123,7 +123,7 @@ namespace WSCT.ISO7816
             // Test XML deserialization
             using (TextReader textReader = new StringReader(outputXml))
             {
-                var unserializedApdu = (CommandAPDU)XmlSerializer.Deserialize(textReader);
+                var unserializedApdu = XmlSerializer.Deserialize(textReader) as CommandAPDU;
                 Assert.That(unserializedApdu, Is.EqualTo(commandApdu));
             }
         }
@@ -159,7 +159,7 @@ namespace WSCT.ISO7816
             // Test XML deserialization
             using (TextReader textReader = new StringReader(outputXml))
             {
-                var unserializedApdu = (CommandAPDU)XmlSerializer.Deserialize(textReader);
+                var unserializedApdu = XmlSerializer.Deserialize(textReader) as CommandAPDU;
                 Assert.That(unserializedApdu, Is.EqualTo(commandApdu));
             }
         }
@@ -195,7 +195,7 @@ namespace WSCT.ISO7816
             // Test XML deserialization
             using (TextReader textReader = new StringReader(outputXml))
             {
-                var unserializedApdu = (CommandAPDU)XmlSerializer.Deserialize(textReader);
+                var unserializedApdu = XmlSerializer.Deserialize(textReader) as CommandAPDU;
                 Assert.That(unserializedApdu, Is.EqualTo(commandApdu));
             }
         }
@@ -231,7 +231,7 @@ namespace WSCT.ISO7816
             // Test XML deserialization
             using (TextReader textReader = new StringReader(outputXml))
             {
-                var unserializedApdu = (CommandAPDU)XmlSerializer.Deserialize(textReader);
+                var unserializedApdu = XmlSerializer.Deserialize(textReader) as CommandAPDU;
                 Assert.That(unserializedApdu, Is.EqualTo(commandApdu));
             }
         }
@@ -267,7 +267,7 @@ namespace WSCT.ISO7816
             // Test XML deserialization
             using (TextReader textReader = new StringReader(outputXml))
             {
-                var unserializedApdu = (CommandAPDU)XmlSerializer.Deserialize(textReader);
+                var unserializedApdu = XmlSerializer.Deserialize(textReader) as CommandAPDU;
                 Assert.That(unserializedApdu, Is.EqualTo(commandApdu));
             }
 
@@ -310,7 +310,7 @@ namespace WSCT.ISO7816
             // Test XML deserialization
             using (TextReader textReader = new StringReader(outputXml))
             {
-                var unserializedApdu = (CommandAPDU)XmlSerializer.Deserialize(textReader);
+                var unserializedApdu = XmlSerializer.Deserialize(textReader) as CommandAPDU;
                 Assert.That(unserializedApdu, Is.EqualTo(commandApdu));
             }
         }

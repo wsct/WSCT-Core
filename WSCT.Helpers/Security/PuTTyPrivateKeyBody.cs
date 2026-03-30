@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace WSCT.Helpers.Security
 {
@@ -25,22 +26,22 @@ namespace WSCT.Helpers.Security
         /// <summary>
         /// Private exponent <c>d</c>.
         /// </summary>
-        public byte[] D { get; set; }
+        public byte[] D { get; set; } = null!;
 
         /// <summary>
         /// RSA secret prime factor <c>p</c>.
         /// </summary>
-        public byte[] P { get; set; }
+        public byte[] P { get; set; } = null!;
 
         /// <summary>
         /// RSA secret prime factor <c>q</c>.
         /// </summary>
-        public byte[] Q { get; set; }
+        public byte[] Q { get; set; } = null!;
 
         /// <summary>
         /// <c>q^-1 mod p</c>.
         /// </summary>
-        public byte[] Iqmp { get; set; }
+        public byte[] Iqmp { get; set; } = null!;
 
         #endregion
 
@@ -86,6 +87,7 @@ namespace WSCT.Helpers.Security
             return new PuTTyPrivateKeyBody(bodyKey);
         }
 
+        [MemberNotNull(nameof(D), nameof(P), nameof(Q), nameof(Iqmp))]
         private void ParseBytes(byte[] bytes)
         {
             var offset = 0;

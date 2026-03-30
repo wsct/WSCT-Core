@@ -132,40 +132,40 @@ namespace WSCT.Core
         #region >> ICardChannelObservable Membres
 
         /// <inheritdoc />
-        public event EventHandler<BeforeConnectEventArgs> BeforeConnectEvent;
+        public event EventHandler<BeforeConnectEventArgs> BeforeConnectEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterConnectEventArgs> AfterConnectEvent;
+        public event EventHandler<AfterConnectEventArgs> AfterConnectEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeDisconnectEventArgs> BeforeDisconnectEvent;
+        public event EventHandler<BeforeDisconnectEventArgs> BeforeDisconnectEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterDisconnectEventArgs> AfterDisconnectEvent;
+        public event EventHandler<AfterDisconnectEventArgs> AfterDisconnectEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeGetAttribEventArgs> BeforeGetAttribEvent;
+        public event EventHandler<BeforeGetAttribEventArgs> BeforeGetAttribEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterGetAttribEventArgs> AfterGetAttribEvent;
+        public event EventHandler<AfterGetAttribEventArgs> AfterGetAttribEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeGetStatusEventArgs> BeforeGetStatusEvent;
+        public event EventHandler<BeforeGetStatusEventArgs> BeforeGetStatusEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterGetStatusEventArgs> AfterGetStatusEvent;
+        public event EventHandler<AfterGetStatusEventArgs> AfterGetStatusEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeReconnectEventArgs> BeforeReconnectEvent;
+        public event EventHandler<BeforeReconnectEventArgs> BeforeReconnectEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterReconnectEventArgs> AfterReconnectEvent;
+        public event EventHandler<AfterReconnectEventArgs> AfterReconnectEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<BeforeTransmitEventArgs> BeforeTransmitEvent;
+        public event EventHandler<BeforeTransmitEventArgs> BeforeTransmitEvent = null!;
 
         /// <inheritdoc />
-        public event EventHandler<AfterTransmitEventArgs> AfterTransmitEvent;
+        public event EventHandler<AfterTransmitEventArgs> AfterTransmitEvent = null!;
 
         #endregion
     }

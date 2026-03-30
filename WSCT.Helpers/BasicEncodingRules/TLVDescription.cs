@@ -40,13 +40,13 @@ namespace WSCT.Helpers.BasicEncodingRules
 
         #region >> Fields
 
-        private string _className;
-        private string _dllName;
-        private string _hexaValue;
-        private string _longName;
-        private string _name;
+        private string? _className;
+        private string? _dllName;
+        private string? _hexaValue;
+        private string? _longName;
+        private string? _name;
         private string _pathToDll;
-        private string _source;
+        private string? _source;
 
         #endregion
 
@@ -56,7 +56,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// Accessor to tag field represented in hexadecimal as a <c>string</c>.
         /// </summary>
         [XmlAttribute("hexaValue")]
-        public string HexaValue
+        public string? HexaValue
         {
             get { return _hexaValue; }
             set { _hexaValue = (value == "" ? null : value); }
@@ -66,7 +66,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// Accessor to the (short) name of the tag.
         /// </summary>
         [XmlAttribute("name")]
-        public string Name
+        public string? Name
         {
             get { return _name; }
             set { _name = (value == "" ? null : value); }
@@ -76,7 +76,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// Accessor to the long name of the tag.
         /// </summary>
         [XmlAttribute("longName")]
-        public string LongName
+        public string? LongName
         {
             get { return _longName; }
             set { _longName = (value == "" ? null : value); }
@@ -86,7 +86,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// Accessor to the source of the tag (ICC/Terminal/Issuer/...)
         /// </summary>
         [XmlAttribute("source")]
-        public string Source
+        public string? Source
         {
             get { return _source; }
             set { _source = (value == "" ? null : value); }
@@ -102,7 +102,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// Accessor to the name of DLL file containing the <see cref="ClassName"/>
         /// </summary>
         [XmlElement("dll")]
-        public string DllName
+        public string? DllName
         {
             get { return _dllName; }
             set { _dllName = (value == "" ? null : value); }
@@ -112,7 +112,7 @@ namespace WSCT.Helpers.BasicEncodingRules
         /// Accessor to the name of the class to be used
         /// </summary>
         [XmlElement("className")]
-        public string ClassName
+        public string? ClassName
         {
             get { return _className; }
             set { _className = (value ?? String.Empty); }

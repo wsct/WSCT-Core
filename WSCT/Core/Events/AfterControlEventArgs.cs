@@ -4,8 +4,8 @@
     {
         public uint ControlCode;
 
-        public byte[] Command;
+        public byte[] Command = null!;
 
-        public byte[] Response;
+        public byte[] Response = null!;
     }
 }

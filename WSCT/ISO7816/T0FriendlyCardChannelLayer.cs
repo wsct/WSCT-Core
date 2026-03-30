@@ -11,7 +11,7 @@ namespace WSCT.ISO7816
     /// </summary>
     public class T0FriendlyCardChannelLayer : ICardChannelLayer
     {
-        private ICardChannelStack _stack;
+        private ICardChannelStack _stack = null!;
 
         #region >> Constructors
 

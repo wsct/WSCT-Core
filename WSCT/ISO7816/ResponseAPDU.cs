@@ -15,7 +15,7 @@ namespace WSCT.ISO7816
     {
         #region >> Fields
 
-        private byte[] _rAPDU;
+        private byte[]? _rAPDU;
 
         #endregion
 
@@ -68,7 +68,7 @@ namespace WSCT.ISO7816
                 }
                 return 0;
             }
-            set { _rAPDU[_rAPDU.Length - 2] = value; }
+            set { _rAPDU![_rAPDU.Length - 2] = value; }
         }
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace WSCT.ISO7816
                 }
                 return 0;
             }
-            set { _rAPDU[_rAPDU.Length - 1] = value; }
+            set { _rAPDU![_rAPDU.Length - 1] = value; }
         }
 
         /// <summary>
@@ -219,7 +219,7 @@ namespace WSCT.ISO7816
         #region >> IXmlSerializable Members
 
         /// <inheritdoc />
-        public XmlSchema GetSchema()
+        public XmlSchema? GetSchema()
         {
             return null;
         }
@@ -227,8 +227,8 @@ namespace WSCT.ISO7816
         /// <inheritdoc />
         public void ReadXml(XmlReader reader)
         {
-            Sw1 = reader.GetAttribute("sw1").FromHexa()[0];
-            Sw2 = reader.GetAttribute("sw2").FromHexa()[0];
+            Sw1 = reader.GetAttribute("sw1")!.FromHexa()[0];
+            Sw2 = reader.GetAttribute("sw2")!.FromHexa()[0];
             if (reader.IsEmptyElement)
             {
                 reader.ReadStartElement();

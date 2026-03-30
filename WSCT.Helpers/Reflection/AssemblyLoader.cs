@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace WSCT.Helpers.Reflection
@@ -20,10 +21,11 @@ namespace WSCT.Helpers.Reflection
         /// <param name="assemblyFileName">Path and filename to the assembly (if <c>null</c> or <c>Empty</c>, <paramref name="typeName"/> is supposed to be accessible.</param>
         /// <param name="typeName">Type name of the instance to create from the assembly.</param>
         /// <returns>A new instance of the <c>T</c> object, or <c>null</c> if the <paramref name="typeName"/> class could not be found.</returns>
+        [return: MaybeNull]
         public static T CreateInstance<T>(string assemblyFileName, string typeName)
         {
             var instance = default(T);
-            Type type;
+            Type? type;
             if (String.IsNullOrEmpty(assemblyFileName))
             {
                 type = Type.GetType(typeName);
@@ -39,9 +41,9 @@ namespace WSCT.Helpers.Reflection
             }
             if (type != null)
             {
-                instance = (T)Activator.CreateInstance(type);
+                instance = (T?)Activator.CreateInstance(type) ?? instance;
             }
-            return instance;
+            return instance!;
         }
 
         /// <summary>

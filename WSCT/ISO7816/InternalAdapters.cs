@@ -20,8 +20,13 @@ namespace WSCT.ISO7816
         /// <param name="command"></param>
         /// <param name="response"></param>
         /// <returns></returns>
-        internal static ErrorCode T0Transmit(this ICardChannel cardChannel, CommandAPDU command, ResponseAPDU response)
+        internal static ErrorCode T0Transmit(this ICardChannel cardChannel, CommandAPDU? command, ResponseAPDU? response)
         {
+            if (command == null || response == null)
+            {
+                return ErrorCode.InvalidParameter;
+            }
+
             if (command.HasLe is false || (command.HasLc is false && command.Le != 0x00))
             {
                 return cardChannel.Transmit(command, response);
