@@ -10,16 +10,12 @@
 
     <PropertyGroup>
         <Deterministic>true</Deterministic>
-        <TargetFrameworks>net6.0;net9.0</TargetFrameworks>
+        <TargetFrameworks>net10.0</TargetFrameworks>
         <LangVersion>latest</LangVersion>
     </PropertyGroup>
 
 	<PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.GUI'))">
-    	<TargetFrameworks>net6.0-windows;net9.0-windows</TargetFrameworks>
-  	</PropertyGroup>
-
-	<PropertyGroup Condition="$(MSBuildProjectName.EndsWith('Unit Tests'))">
-    	<TargetFrameworks>net9.0</TargetFrameworks>
+    	<TargetFrameworks>net10.0-windows</TargetFrameworks>
   	</PropertyGroup>
 
     <PropertyGroup>
