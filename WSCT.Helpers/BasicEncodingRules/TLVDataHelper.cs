@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Xml.Linq;
 using System.Xml.Serialization;
-using Newtonsoft.Json;
 
 namespace WSCT.Helpers.BasicEncodingRules
 {
