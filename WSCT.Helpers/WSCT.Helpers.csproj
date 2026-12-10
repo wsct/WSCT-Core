@@ -12,6 +12,5 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="System.Xml.XmlSerializer" />
 	</ItemGroup>
 </Project>
