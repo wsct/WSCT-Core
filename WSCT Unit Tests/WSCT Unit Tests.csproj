@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<Version>1.1.0</Version>
+		<Version>1.2.0</Version>
 		<PackageId>WSCT.Core.UnitTests</PackageId>
 		<Description>Unit tests for WSCT.Core library.</Description>
 	</PropertyGroup>
