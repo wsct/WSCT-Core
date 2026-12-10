@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Xml;
 using System.Xml.Schema;
@@ -27,7 +28,7 @@ namespace WSCT.ISO7816
         private UInt32 _lc;
         private UInt32 _le;
 
-        private byte[]? _udc;
+        private byte[] _udc = [];
 
         #endregion
 
@@ -341,7 +342,7 @@ namespace WSCT.ISO7816
         /// </summary>
         public byte[] Udc
         {
-            get { return (HasLc ? _udc : new byte[0]); }
+            get { return (HasLc ? _udc : []); }
             set
             {
                 _udc = value;
@@ -612,7 +613,7 @@ namespace WSCT.ISO7816
 
         /// <summary>
         /// Enforces the extended status of the C-APDU.<br/>
-        /// It allows Nc,Ne being <= 0xFF but Le,Lc to be extended. Neither Lc nor Le are modified during the process.
+        /// It allows Nc,Ne being &lt;= 0xFF but Le,Lc to be extended. Neither Lc nor Le are modified during the process.
         /// </summary>
         /// <returns></returns>
         public CommandAPDU EnforceExtended()
@@ -838,7 +839,7 @@ namespace WSCT.ISO7816
         /// <inheritdoc />
         public bool Equals(CommandAPDU? other)
         {
-            if (ReferenceEquals(null, other))
+            if (other is null)
             {
                 return false;
             }

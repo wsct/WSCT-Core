@@ -4,7 +4,7 @@ namespace WSCT.PCSC.Commands.StorageCard
 {
     /// <summary>
     /// READ BINARY: read data from the card.
-    /// FF B0 <address high> <address low> <length>
+    /// FF B0 &lt;address high&gt; &lt;address low&gt; &lt;length&gt;
     /// </summary>
     /// <remarks>More information at http://pcscworkgroup.com/Download/Specifications/pcsc3_v2.01.09.pdf §3.2.2.1.8</remarks>
     public class ReadBinaryCommand : CommandAPDU

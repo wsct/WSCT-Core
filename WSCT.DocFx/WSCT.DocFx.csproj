@@ -1,8 +1,52 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-	<Target Name="GenerateDocumentation" AfterTargets="Build" Condition="'$(Configuration)'=='Release'">
-		<Exec Command="docfx metadata docfx.json" />
-		<Exec Command="docfx build docfx.json" />
-	</Target>
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefaultItemExcludes>$(DefaultItemExcludes);api\*.yml;api\.manifest;_site\**;log.txt</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WSCT\WSCT.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\WSCT.Helpers\WSCT.Helpers.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\WSCT.Wrapper.Desktop\WSCT.Wrapper.Desktop.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\WSCT.Wrapper.MacOSX\WSCT.Wrapper.MacOSX.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\WSCT.Wrapper.PCSCLite32\WSCT.Wrapper.PCSCLite32.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\WSCT.Wrapper.PCSCLite64\WSCT.Wrapper.PCSCLite64.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\WSCT.Wrapper.WinSCard\WSCT.Wrapper.WinSCard.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+
+  <Target Name="GenerateDocumentation" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' AND '$(IsCrossTargetingBuild)' != 'true'">
+    <PropertyGroup>
+      <_DocFxStageDir>$(MSBuildProjectDirectory)\obj\_site</_DocFxStageDir>
+      <_DocFxOutputDir>$(MSBuildProjectDirectory)\..\docs</_DocFxOutputDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_StaleApiFiles Include="$(MSBuildProjectDirectory)\api\*.yml;$(MSBuildProjectDirectory)\api\.manifest" />
+    </ItemGroup>
+
+    <Delete Files="@(_StaleApiFiles)" />
+    <RemoveDir Directories="$(_DocFxStageDir)" />
+
+    <Exec Command="dotnet tool restore" WorkingDirectory="$(MSBuildProjectDirectory)\.." />
+    <Exec Command="dotnet docfx metadata docfx.json --noRestore" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <Exec Command="dotnet docfx build docfx.json -o &quot;$(_DocFxStageDir)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+
+    <RemoveDir Directories="$(_DocFxOutputDir)" />
+    <ItemGroup>
+      <_BuiltSiteFiles Include="$(_DocFxStageDir)\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_BuiltSiteFiles)" DestinationFiles="@(_BuiltSiteFiles->'$(_DocFxOutputDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <Target Name="CleanDocFxArtifacts" AfterTargets="Clean">
+    <ItemGroup>
+      <_GeneratedApiFiles Include="$(MSBuildProjectDirectory)\api\*.yml;$(MSBuildProjectDirectory)\api\.manifest" />
+    </ItemGroup>
+    <Delete Files="@(_GeneratedApiFiles)" />
+    <RemoveDir Directories="$(MSBuildProjectDirectory)\obj\xdoc;$(MSBuildProjectDirectory)\obj\_site" />
+  </Target>
 
 </Project>

@@ -5,7 +5,7 @@ namespace WSCT.Core.Fluent.Helpers
     public static class ErrorCodeExtensions
     {
         /// <summary>
-        /// Throws an <see cref="UnexpectedErrorCodeException"> when not Success.
+        /// Throws an <see cref="UnexpectedErrorCodeException" /> when not Success.
         /// </summary>
         public static ErrorCode ThrowIfNotSuccess(this ErrorCode errorCode)
         {

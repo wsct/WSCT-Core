@@ -1,21 +1,30 @@
 {
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
   "metadata": [
     {
       "src": [
         {
+          "src": "../",
           "files": [
-            "**.csproj"
+            "**/*.csproj"
           ],
           "exclude": [
+            "WSCT.DocFx/**",
             "WSCT.Core.ConsoleTests/**",
             "WSCT.Helpers.GUI/**",
-            "*Unit Tests/**"
-          ] ,
-          "src": "../"
+            "*Unit Tests/**",
+            "**/bin/**",
+            "**/obj/**"
+          ]
         }
       ],
       "dest": "api",
-      "disableGitFeatures": false,
+      "namespaceLayout": "nested",
+      "memberLayout": "samePage",
+      "properties": {
+        "Configuration": "Release"
+      },
+      "disableGitFeatures": true,
       "disableDefaultFilter": false
     }
   ],
@@ -54,20 +63,20 @@
         ]
       }
     ],
-    "globalMetaData": {
-      "_appLogoPath": "images/wsct-logo.svg"
-    },
-    "dest": "../docs",
-    "globalMetadataFiles": [],
-    "fileMetadataFiles": [],
+    "output": "../docs",
     "template": [
-      "default"
+      "default",
+      "modern"
     ],
-    "postProcessors": [],
-    "markdownEngineName": "markdig",
-    "noLangKeyword": false,
-    "keepFileLink": false,
-    "cleanupCacheHistory": false,
+    "globalMetadata": {
+      "_appName": "WSCT Core",
+      "_appTitle": "WSCT Core",
+      "_appLogoPath": "images/wsct-logo.svg",
+      "_appFaviconPath": "images/wsct-logo.svg",
+      "_appFooter": "Copyright © Sylvain Vernois / ENSICAEN",
+      "_enableSearch": true,
+      "_disableContribution": true
+    },
     "disableGitFeatures": true
   }
 }

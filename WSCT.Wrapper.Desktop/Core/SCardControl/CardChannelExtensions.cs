@@ -38,7 +38,7 @@ namespace WSCT.Wrapper.Desktop.Core.SCardControl
         }
 
         /// <summary>
-        /// "Observable" version of <see cref="Control(ICardChannel,uint,byte[],ref byte[])"/>
+        /// "Observable" version of <see cref="Control(ICardChannel,uint,byte[],out byte[])"/>
         /// </summary>
         /// <param name="cardChannel"></param>
         /// <param name="controlCode"></param>

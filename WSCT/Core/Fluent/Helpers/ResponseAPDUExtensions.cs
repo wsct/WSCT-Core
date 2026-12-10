@@ -5,7 +5,7 @@ namespace WSCT.Core.Fluent.Helpers
     public static class ResponseAPDUExtensions
     {
         /// <summary>
-        /// Throw an <see cref="UnexpectedStatusWordException"> when last SW is not 0x9000
+        /// Throw an <see cref="UnexpectedStatusWordException" /> when last SW is not 0x9000
         /// </summary>
         public static ResponseAPDU ThrowIfSWNot9000(this ResponseAPDU response)
         {

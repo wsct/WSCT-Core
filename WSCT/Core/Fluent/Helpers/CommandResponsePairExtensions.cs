@@ -138,7 +138,7 @@ namespace WSCT.Core.Fluent.Helpers
         }
 
         /// <summary>
-        /// Throws an <see cref="UnexpectedErrorCodeException"> when last ErrorCode is not Success.
+        /// Throws an <see cref="UnexpectedErrorCodeException" /> when last ErrorCode is not Success.
         /// </summary>
         public static CommandResponsePair ThrowIfNotSuccess(this CommandResponsePair crp)
         {
@@ -148,7 +148,7 @@ namespace WSCT.Core.Fluent.Helpers
         }
 
         /// <summary>
-        /// Throws an <see cref="UnexpectedStatusWordException"> when last SW is not 0x9000.
+        /// Throws an <see cref="UnexpectedStatusWordException" /> when last SW is not 0x9000.
         /// </summary>
         public static CommandResponsePair ThrowIfSWNot9000(this CommandResponsePair crp)
         {

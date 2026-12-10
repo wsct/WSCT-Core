@@ -5,7 +5,7 @@ namespace WSCT.PCSC.Commands.ContactlessCard
 
     /// <summary>
     /// LOAD KEYS command.
-    /// FF 82 <keyStructure> <keyNumber> <key.Length> <key>
+    /// FF 82 &lt;keyStructure&gt; &lt;keyNumber&gt; &lt;key.Length&gt; &lt;key&gt;
     /// </summary>
     /// <remarks>More information at http://pcscworkgroup.com/Download/Specifications/pcsc3_v2.01.09.pdf §3.2.2.1.4</remarks>
     public class LoadKeysCommand : CommandAPDU

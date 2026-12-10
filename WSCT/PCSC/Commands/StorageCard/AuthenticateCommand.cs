@@ -4,7 +4,7 @@ namespace WSCT.PCSC.Commands.StorageCard
 {
     /// <summary>
     /// GENERAL AUTHENTICATE: Perform the authentication between IFD and card.
-    /// FF 86 00 00 05 01 00 <blockAddress> <keyType> <keyNumber>
+    /// FF 86 00 00 05 01 00 &lt;blockAddress&gt; &lt;keyType&gt; &lt;keyNumber&gt;
     /// </summary>
     /// <remarks>More information at http://pcscworkgroup.com/Download/Specifications/pcsc3_v2.01.09.pdf §3.2.2.1.6</remarks>
     public class AuthenticateCommand : CommandAPDU
